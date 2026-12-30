@@ -16,7 +16,7 @@ function setLang(lang) {
 function setTheme(theme) {
   root.dataset.theme = theme;
   const knob = themeBtn?.querySelector(".theme-knob");
-  if (knob) knob.textContent = theme === "dark" ? "☀" : "☾";
+  if (knob) knob.textContent = theme === "dark" ? "☾" : "☀";
   try { localStorage.setItem("theme", theme); } catch {}
 }
 

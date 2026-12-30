@@ -36,7 +36,7 @@ import { ClientRouter } from "astro:transitions";
       </nav>
       <div class="nav-right">
         <button class="circle-toggle" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
-        <button class="circle-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme"><span class="theme-knob">☾</span></button>
+        <button class="circle-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme"><span class="theme-knob">☀</span></button>
       </div>
     </header>
 
@@ -53,7 +53,7 @@ import { ClientRouter } from "astro:transitions";
             I mostly build tools I want to use myself. Lately that means trackpads, launchers, and remote desktops — how hands meet the computer.
           </p>
           <div class="links">
-            <a href="https://github.com/frsaghna" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://github.com/frsaghna" target="_blank" rel="noopener"><svg class="gh-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub ↗</a>
             <a href="mailto:frsaghna@gmail.com">Email ↗</a>
             <span class="status"><i></i><span data-i18n="status">open to work</span></span>
           </div>
@@ -165,29 +165,29 @@ import { ClientRouter } from "astro:transitions";
 
     <style>
       :root {
-        --paper: #f3efe7;
-        --ink: #16130e;
-        --blue: #2348d8;
+        --paper: #f7f5f0;
+        --ink: #141414;
+        --blue: #1c1c1c;
         --coral: #e8502f;
-        --green: #177a4c;
-        --amber: #e9a13b;
+        --green: #5a5a5a;
+        --amber: #d8d2c4;
         --radius: 22px;
         --gap: clamp(10px, 1.4vmin, 18px);
       }
       html[data-theme="dark"] {
-        --paper: #100e0c;
-        --ink: #f3efe7;
-        --blue: #1d3bb8;
+        --paper: #0a0a0a;
+        --ink: #f7f5f0;
+        --blue: #2a2a2a;
         --coral: #b93a1f;
-        --green: #0f5734;
-        --amber: #c07f1d;
+        --green: #3d3d3d;
+        --amber: #a89f8d;
       }
       html[data-theme="dark"] .card {
         box-shadow: inset 0 0 0 1.5px rgba(243,239,231,.14);
       }
       html[data-theme="dark"] .about-mark { color: rgba(255,255,255,.09); }
       html[data-theme="dark"] .lang-switch { background: transparent; }
-      html[data-theme="dark"] .nav-cta { background: var(--ink); color: #16130e; }
+      html[data-theme="dark"] .nav-cta { background: var(--ink); color: #141414; }
       html[data-theme="dark"] .nav-cta:hover { background: var(--coral); color: #fff; }
       .nav-right { display: flex; align-items: center; gap: 10px; }
       .lang-switch {
@@ -243,7 +243,7 @@ import { ClientRouter } from "astro:transitions";
       html[data-theme="dark"] .theme-knob {
         transform: none;
         background: #fff;
-        color: #16130e;
+        color: #141414;
       }
       * { box-sizing: border-box; margin: 0; }
       html, body { height: 100%; }
@@ -533,7 +533,7 @@ import { ClientRouter } from "astro:transitions";
         width: clamp(11px, 1.5vmin, 14px);
         height: clamp(11px, 1.5vmin, 14px);
         flex: none;
-        background: #f3efe7;
+        background: #f7f5f0;
         border-radius: 50%;
         padding: 4px;
         box-sizing: content-box;
@@ -541,7 +541,7 @@ import { ClientRouter } from "astro:transitions";
       }
 
       /* HISTORY — amber */
-      .history { background: var(--amber); color: #16130e; }
+      .history { background: var(--amber); color: #141414; }
       .proof {
         list-style: none;
         padding: 0;
@@ -655,7 +655,7 @@ import { ClientRouter } from "astro:transitions";
         transition: background .15s, color .15s, transform .15s;
       }
       .circle-toggle:hover { background: var(--blue); color: #fff; transform: translateY(-1px); }
-      html[data-theme="dark"] .circle-toggle { border-color: #f3efe7; color: #f3efe7; }
+      html[data-theme="dark"] .circle-toggle { border-color: #f7f5f0; color: #f7f5f0; }
       html[data-theme="dark"] .circle-toggle:hover { background: var(--blue); color: #fff; }
       .circle-toggle .theme-knob { font-size: 16px; line-height: 1; width: auto; height: auto; background: transparent; color: inherit; transform: none; }
       html[data-theme="dark"] .circle-toggle .theme-knob { background: transparent; color: inherit; transform: none; }
@@ -665,9 +665,11 @@ import { ClientRouter } from "astro:transitions";
         .nav nav { display: none; }
         .nav-right { justify-self: end; }
       }
+
+      .gh-icon { vertical-align: -3px; margin-right: 7px; }
     </style>
 
     <script type="application/json" id="i18n">{"en":{"navHome":"home","navProducts":"products","navSkills":"skills","navHistory":"history","aboutLabel":"about me","role":"Software engineer · multimedia student · Indonesia","bio":"I mostly build tools I want to use myself. Lately that means trackpads, launchers, and remote desktops — how hands meet the computer.","status":"open to work","productsLabel":"products","productsH":"Things I've built","p1":"phone → trackpad, keyboard, clipboard. one command, scan the QR.","p2":"my own LAN KVM. raw trackpad stream, native gestures, 60fps.","p3":"keyboard-driven Android launcher. OLED black, zero clutter.","skillsLabel":"skills","skillsH":"Many stacks, one taste","skillsDesc":"Working with AI is how I get around this many stacks — I direct, review, and own the result.","historyLabel":"history","historyH":"Proof, not promises","proof1":"merged open-source PRs","proof2":"client sites live in production","proof3":"projects built across stacks"},"id":{"navHome":"beranda","navProducts":"produk","navSkills":"keahlian","navHistory":"riwayat","aboutLabel":"tentang saya","role":"Software engineer · mahasiswa multimedia · Indonesia","bio":"Saya kebanyakan membangun alat yang ingin saya pakai sendiri. Belakangan ini trackpad, launcher, dan remote desktop — cara tangan bertemu komputer.","status":"terbuka untuk kerja","productsLabel":"produk","productsH":"Yang sudah saya bangun","p1":"HP jadi trackpad, keyboard, clipboard. satu perintah, pindai QR-nya.","p2":"LAN KVM buatan sendiri. stream trackpad mentah, gestur native, 60fps.","p3":"launcher Android berbasis keyboard. OLED black, tanpa ribet.","skillsLabel":"keahlian","skillsH":"Banyak stack, satu selera","skillsDesc":"Bekerja dengan AI adalah cara saya bergerak di sebanyak ini stack — saya yang mengarahkan, meninjau, dan bertanggung jawab atas hasilnya.","historyLabel":"riwayat","historyH":"Bukti, bukan janji","proof1":"PR open-source ter-merge","proof2":"situs klien live di production","proof3":"proyek dibangun lintas stack"}}</script>
-    <script src="/site.js?v=3" is:inline></script>
+    <script src="/site.js?v=10" is:inline></script>
   </body>
 </html>
