@@ -101,7 +101,10 @@ document.addEventListener("astro:before-swap", (e) => {
           el.style.transform = depth === 0 ? "" :
             `translateY(${depth * 10}px) scale(${1 - depth * 0.035}) rotate(${depth % 2 ? 1.2 : -1.2}deg)`;
           el.style.pointerEvents = depth === 0 ? "auto" : "none";
+          el.style.opacity = depth === 0 ? "1" : "0";
         });
+        const bento = e.newDocument.querySelector(".bento");
+        if (bento) { void bento.offsetHeight; }
       }
     }
   } catch {}
