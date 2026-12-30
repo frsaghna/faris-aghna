@@ -847,7 +847,7 @@ import { ClientRouter } from "astro:transitions";
           if (hinted || dragging) return;
           const el = top();
           el.style.transform = "translateX(-26px) rotate(-2deg)";
-          setTimeout(() => { if (!dragging) { el.style.transform = ""; layout();
+          setTimeout(() => { if (!dragging) { el.style.transform = "none"; layout();
             order.forEach((ci, depth) => { cards[ci].style.opacity = depth > 3 ? "0" : "1"; }); } }, 380);
         }
         setTimeout(nudge, 700);
@@ -874,11 +874,11 @@ import { ClientRouter } from "astro:transitions";
           el.classList.remove("dragging");
           if (Math.abs(dx) > 90) {
             el.style.transform = `translateX(${dx > 0 ? 120 : -120}vw) rotate(${dx > 0 ? 14 : -14}deg)`;
-            setTimeout(() => { order.push(order.shift()); el.style.transform = ""; layout();
+            setTimeout(() => { order.push(order.shift()); el.style.transform = "none"; layout();
               order.forEach((ci, depth) => { cards[ci].style.opacity = depth > 3 ? "0" : "1"; });
               try { sessionStorage.setItem("deckOrder", JSON.stringify(order)); } catch {} }, 320);
           } else {
-            el.style.transform = "";
+            el.style.transform = "none";
             layout();
             order.forEach((ci, depth) => { cards[ci].style.opacity = depth > 3 ? "0" : "1"; });
           }
