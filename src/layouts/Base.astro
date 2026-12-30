@@ -1,0 +1,88 @@
+---
+import "@fontsource-variable/archivo";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import { profile } from "../data/site";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = profile.bioShort } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const nav = [
+  { href: "/projects", label: "projects", glyph: "sh-pent" },
+  { href: "/skills", label: "skills", glyph: "sh-circ" },
+  { href: "/history", label: "history", glyph: "sh-tri" },
+  { href: "/playground", label: "playground", glyph: "sh-sq" },
+];
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="bar">
+        <a class="logo" href="/" aria-label="KAF — home">
+          <span class="shapes" aria-hidden="true">
+            <i class="sh sh-pent"></i><i class="sh sh-circ"></i><i class="sh sh-tri"></i><i class="sh sh-sq"></i>
+          </span>
+          kaf<span class="dot">.</span>moe
+        </a>
+        <nav class="nav" aria-label="Sections">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+              <i class={`sh ${item.glyph}`} aria-hidden="true"></i>{item.label}
+            </a>
+          ))}
+        </nav>
+        <div class="clock" id="clock">--:-- WIB</div>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="foot">
+        <div><b>{profile.fullName}</b> · {profile.program} · {profile.location}</div>
+        <div class="mono">© {year} · press 1–4 to jump · built with fen</div>
+      </footer>
+    </div>
+
+    <script>
+      const clock = document.getElementById("clock");
+      const tick = () => {
+        if (!clock) return;
+        try {
+          clock.textContent =
+            new Date().toLocaleTimeString("en-GB", {
+              hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta",
+            }) + " WIB";
+        } catch { /* keep placeholder */ }
+      };
+      tick();
+      setInterval(tick, 30000);
+
+      const routes = ["/projects", "/skills", "/history", "/playground"];
+      document.addEventListener("keydown", (e) => {
+        const t = e.target as HTMLElement | null;
+        if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+        const i = ["1", "2", "3", "4"].indexOf(e.key);
+        if (i > -1) window.location.href = routes[i];
+      });
+    </script>
+  </body>
+</html>
