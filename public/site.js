@@ -68,6 +68,17 @@ document.addEventListener("click", (e) => {
 });
 
 document.addEventListener("astro:before-preparation", (e) => {
+  if (e.to.pathname === "/" && document.querySelector(".page-head .label")?.textContent.trim() === "404") {
+    const names = ["about", "products", "skills", "history"];
+    let top = "about";
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("deckOrder") || "null");
+      if (Array.isArray(saved) && saved.length === 4) top = names[saved[0]];
+    } catch {}
+    const head = document.querySelector(".page-head");
+    if (head) head.style.viewTransitionName = top;
+    root.dataset.morph = top;
+  }
   const map = { "/projects": "products", "/skills": "skills", "/history": "history" };
   let morph = map[e.to.pathname];
   if (!morph && e.to.pathname === "/") morph = map[e.from.pathname];
@@ -79,6 +90,21 @@ document.addEventListener("astro:before-preparation", (e) => {
     });
 });
 document.addEventListener("astro:before-swap", (e) => {
+  try {
+    if (window.matchMedia("(max-width: 820px)").matches) {
+      const saved = JSON.parse(sessionStorage.getItem("deckOrder") || "null");
+      const cards = e.newDocument.querySelectorAll(".bento .card");
+      if (Array.isArray(saved) && saved.length === cards.length) {
+        saved.forEach((ci, depth) => {
+          const el = cards[ci];
+          el.style.zIndex = String(20 - depth);
+          el.style.transform = depth === 0 ? "" :
+            `translateY(${depth * 10}px) scale(${1 - depth * 0.035}) rotate(${depth % 2 ? 1.2 : -1.2}deg)`;
+          el.style.pointerEvents = depth === 0 ? "auto" : "none";
+        });
+      }
+    }
+  } catch {}
   const morph = root.dataset.morph;
   if (!morph) return;
   e.newDocument.documentElement.dataset.morph = morph;

@@ -172,6 +172,25 @@ import { ClientRouter } from "astro:transitions";
       </div>
     </main>
 
+    <script is:inline>
+      (function () {
+        if (!window.matchMedia("(max-width: 820px)").matches) return;
+        try {
+          var saved = JSON.parse(sessionStorage.getItem("deckOrder") || "null");
+          var cards = document.querySelectorAll(".bento .card");
+          if (Array.isArray(saved) && saved.length === cards.length) {
+            saved.forEach(function (ci, depth) {
+              var el = cards[ci];
+              el.style.zIndex = String(20 - depth);
+              el.style.transform = depth === 0 ? "" :
+                "translateY(" + depth * 10 + "px) scale(" + (1 - depth * 0.035) + ") rotate(" + (depth % 2 ? 1.2 : -1.2) + "deg)";
+              el.style.pointerEvents = depth === 0 ? "auto" : "none";
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <footer class="foot" transition:name="foot">
       <span>© {new Date().getFullYear()} Faris Aghna Alfaruqi</span>
       <a href="mailto:frsaghna@gmail.com">frsaghna@gmail.com</a>
@@ -765,7 +784,7 @@ import { ClientRouter } from "astro:transitions";
     </style>
 
     <script type="application/json" id="i18n">{"en":{"navHome":"home","navProducts":"products","navSkills":"skills","navHistory":"history","aboutLabel":"about me","role":"Software engineer · multimedia student · Indonesia","bio":"I mostly build tools I want to use myself. Lately that means trackpads, launchers, and remote desktops — how hands meet the computer.","status":"open to work","productsLabel":"products","productsH":"Things I've built","p1":"phone → trackpad, keyboard, clipboard. one command, scan the QR.","p2":"my own LAN KVM. raw trackpad stream, native gestures, 60fps.","p3":"keyboard-driven Android launcher. OLED black, zero clutter.","skillsLabel":"skills","skillsH":"Many stacks, one taste","skillsDesc":"Working with AI is how I get around this many stacks — I direct, review, and own the result.","historyLabel":"history","historyH":"Proof, not promises","proof1":"merged open-source PRs","proof2":"client sites live in production","proof3":"projects built across stacks"},"id":{"navHome":"beranda","navProducts":"produk","navSkills":"keahlian","navHistory":"riwayat","aboutLabel":"tentang saya","role":"Software engineer · mahasiswa multimedia · Indonesia","bio":"Saya kebanyakan membangun alat yang ingin saya pakai sendiri. Belakangan ini trackpad, launcher, dan remote desktop — cara tangan bertemu komputer.","status":"terbuka untuk kerja","productsLabel":"produk","productsH":"Yang sudah saya bangun","p1":"HP jadi trackpad, keyboard, clipboard. satu perintah, pindai QR-nya.","p2":"LAN KVM buatan sendiri. stream trackpad mentah, gestur native, 60fps.","p3":"launcher Android berbasis keyboard. OLED black, tanpa ribet.","skillsLabel":"keahlian","skillsH":"Banyak stack, satu selera","skillsDesc":"Bekerja dengan AI adalah cara saya bergerak di sebanyak ini stack — saya yang mengarahkan, meninjau, dan bertanggung jawab atas hasilnya.","historyLabel":"riwayat","historyH":"Bukti, bukan janji","proof1":"PR open-source ter-merge","proof2":"situs klien live di production","proof3":"proyek dibangun lintas stack"}}</script>
-    <script src="/site.js?v=10" is:inline></script>
+    <script src="/site.js?v=12" is:inline></script>
 
     <script is:inline>
       function initDeck() {
