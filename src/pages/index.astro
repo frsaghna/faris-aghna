@@ -879,6 +879,7 @@ import { ClientRouter } from "astro:transitions";
           } else {
             el.style.transform = "";
             layout();
+            order.forEach((ci, depth) => { cards[ci].style.opacity = depth > 3 ? "0" : "1"; });
           }
           dx = 0;
         }
