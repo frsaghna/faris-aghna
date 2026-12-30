@@ -66,7 +66,7 @@ import { ClientRouter } from "astro:transitions";
         <a class="card products" href="/projects" data-astro-prefetch="load" transition:name="products">
           <div class="card-head">
             <p class="label" data-i18n="productsLabel">products</p>
-            <span class="arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+            <span class="see-more">see more</span><span class="arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
           </div>
           <h2 data-i18n="productsH">Things I've built</h2>
           <ul class="product-list">
@@ -85,6 +85,11 @@ import { ClientRouter } from "astro:transitions";
               <span data-i18n="p3">keyboard-driven Android launcher. OLED black, zero clutter.</span>
               <em>kotlin · compose</em>
             </li>
+            <li class="mobile-only">
+              <b>Markdowned</b>
+              <span>markdown editor, shipped to the AUR.</span>
+              <em>electron · codemirror</em>
+            </li>
           </ul>
         </a>
 
@@ -92,7 +97,7 @@ import { ClientRouter } from "astro:transitions";
           <a class="card skills" href="/skills" data-astro-prefetch="load" transition:name="skills">
             <div class="card-head">
               <p class="label" data-i18n="skillsLabel">skills</p>
-              <span class="arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+              <span class="see-more">see more</span><span class="arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
             </div>
             <h2 data-i18n="skillsH">Many stacks, one taste</h2>
             <p class="skills-desc" data-i18n="skillsDesc">
@@ -145,7 +150,7 @@ import { ClientRouter } from "astro:transitions";
           <a class="card history" href="/history" data-astro-prefetch="load" transition:name="history">
             <div class="card-head">
               <p class="label" data-i18n="historyLabel">history</p>
-              <span class="arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+              <span class="see-more">see more</span><span class="arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
             </div>
             <h2 data-i18n="historyH">Proof, not promises</h2>
             <ul class="proof">
@@ -153,6 +158,15 @@ import { ClientRouter } from "astro:transitions";
               <li><b>2</b><span data-i18n="proof2">client sites live in production</span></li>
               <li><b>~40</b><span data-i18n="proof3">projects built across stacks</span></li>
             </ul>
+            <div class="mobile-only pr-mini">
+              <p class="label">latest merged</p>
+              <ul>
+                <li><b>r1b2ns/stack-audit</b><span>shake to close the viewer</span></li>
+                <li><b>equinor/flotilla</b><span>mission history real links</span></li>
+                <li><b>ChurchCRM/CRM</b><span>telemetry markers per installation</span></li>
+                <li><b>symfony/symfony</b><span>Indonesian validator message</span></li>
+              </ul>
+            </div>
           </a>
         </div>
       </div>
@@ -667,9 +681,171 @@ import { ClientRouter } from "astro:transitions";
       }
 
       .gh-icon { vertical-align: -3px; margin-right: 7px; }
+
+      @media (max-width: 820px) {
+        body { overflow: hidden; }
+        .bento {
+          display: flex;
+          flex-direction: row;
+          overflow-x: auto;
+          overflow-y: hidden;
+          scroll-snap-type: x mandatory;
+          gap: 14px;
+          padding: 6px 7vw 18px 4vw;
+          margin: 0 calc(var(--gap) * -1);
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .bento::-webkit-scrollbar { display: none; }
+        .bottom, .right { display: contents; }
+        .bento .card {
+          flex: 0 0 86vw;
+          height: calc(100dvh - 190px);
+          min-height: 480px;
+          scroll-snap-align: center;
+          box-shadow: 0 18px 40px rgba(0,0,0,.18);
+        }
+        .bento .card.about { flex-direction: column; justify-content: space-between; }
+      }
+
+      @media (max-width: 820px) {
+        .bento {
+          display: block;
+          position: relative;
+          overflow: visible;
+          height: calc(100dvh - 190px);
+          min-height: 500px;
+          padding: 0;
+          margin: 0;
+        }
+        .bento .card {
+          position: absolute;
+          inset: 0;
+          height: auto;
+          min-height: 0;
+          touch-action: pan-y;
+          will-change: transform;
+          transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .35s;
+        }
+        .bento .card.dragging { transition: none; }
+      }
+
+      @media (max-width: 820px) {
+        .bento .card { padding: 26px 24px; display: flex; flex-direction: column; }
+        .bento .card h2 { font-size: clamp(34px, 10vw, 48px); }
+        .card.products .product-rows, .card.products ul { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+        .card.skills .marquees { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+        .card.skills .chips li { font-size: 15px; padding: 10px 14px; }
+        .card.about .bio { font-size: 17px; line-height: 1.55; }
+      }
+
+      .mobile-only { display: none; }
+      @media (max-width: 820px) {
+        .mobile-only { display: block; }
+        .card.skills .skills-desc { font-size: 16px; line-height: 1.55; }
+        .card.products .product-list li b { font-size: 20px; }
+        .card.products .product-list li span { font-size: 15px; }
+      }
+
+      @media (max-width: 820px) {
+        .pr-mini { margin-top: 26px; }
+        .pr-mini ul { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+        .pr-mini li { border-top: 2px solid rgba(20,20,20,.35); padding-top: 10px; }
+        .pr-mini b { display: block; font-size: 16px; }
+        .pr-mini span { font-size: 14px; opacity: .75; }
+        .card.skills .marquees { justify-content: space-evenly; }
+      }
+
+      .see-more {
+        font-family: "JetBrains Mono Variable", monospace;
+        font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+        opacity: .85; margin-left: auto; margin-right: 10px; vertical-align: middle;
+      }
+      .card-head { align-items: center; }
     </style>
 
     <script type="application/json" id="i18n">{"en":{"navHome":"home","navProducts":"products","navSkills":"skills","navHistory":"history","aboutLabel":"about me","role":"Software engineer · multimedia student · Indonesia","bio":"I mostly build tools I want to use myself. Lately that means trackpads, launchers, and remote desktops — how hands meet the computer.","status":"open to work","productsLabel":"products","productsH":"Things I've built","p1":"phone → trackpad, keyboard, clipboard. one command, scan the QR.","p2":"my own LAN KVM. raw trackpad stream, native gestures, 60fps.","p3":"keyboard-driven Android launcher. OLED black, zero clutter.","skillsLabel":"skills","skillsH":"Many stacks, one taste","skillsDesc":"Working with AI is how I get around this many stacks — I direct, review, and own the result.","historyLabel":"history","historyH":"Proof, not promises","proof1":"merged open-source PRs","proof2":"client sites live in production","proof3":"projects built across stacks"},"id":{"navHome":"beranda","navProducts":"produk","navSkills":"keahlian","navHistory":"riwayat","aboutLabel":"tentang saya","role":"Software engineer · mahasiswa multimedia · Indonesia","bio":"Saya kebanyakan membangun alat yang ingin saya pakai sendiri. Belakangan ini trackpad, launcher, dan remote desktop — cara tangan bertemu komputer.","status":"terbuka untuk kerja","productsLabel":"produk","productsH":"Yang sudah saya bangun","p1":"HP jadi trackpad, keyboard, clipboard. satu perintah, pindai QR-nya.","p2":"LAN KVM buatan sendiri. stream trackpad mentah, gestur native, 60fps.","p3":"launcher Android berbasis keyboard. OLED black, tanpa ribet.","skillsLabel":"keahlian","skillsH":"Banyak stack, satu selera","skillsDesc":"Bekerja dengan AI adalah cara saya bergerak di sebanyak ini stack — saya yang mengarahkan, meninjau, dan bertanggung jawab atas hasilnya.","historyLabel":"riwayat","historyH":"Bukti, bukan janji","proof1":"PR open-source ter-merge","proof2":"situs klien live di production","proof3":"proyek dibangun lintas stack"}}</script>
     <script src="/site.js?v=10" is:inline></script>
+
+    <script is:inline>
+      function initDeck() {
+        if (!window.matchMedia("(max-width: 820px)").matches) return;
+        if (document.querySelector(".bento").dataset.deckInit) return;
+        document.querySelector(".bento").dataset.deckInit = "1";
+        const mq = document.querySelector(".marquees .marquee");
+        if (mq) {
+          for (let i = 0; i < 3; i++) {
+            const clone = mq.cloneNode(true);
+            clone.querySelector(".track").style.animationDuration = (26 + i * 7) + "s";
+            if (i % 2) clone.querySelector(".track").style.animationDirection = "reverse";
+            mq.parentElement.appendChild(clone);
+          }
+        }
+        const cards = [...document.querySelectorAll(".bento .card")];
+        let order = cards.map((_, i) => i);
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("deckOrder") || "null");
+          if (Array.isArray(saved) && saved.length === cards.length) order = saved;
+        } catch {}
+        function layout() {
+          order.forEach((ci, depth) => {
+            const el = cards[ci];
+            el.style.zIndex = String(20 - depth);
+            el.style.transform = depth === 0 ? "" :
+              `translateY(${depth * 10}px) scale(${1 - depth * 0.035}) rotate(${depth % 2 ? 1.2 : -1.2}deg)`;
+            el.style.opacity = depth > 3 ? "0" : "1";
+            el.style.pointerEvents = depth === 0 ? "auto" : "none";
+          });
+        }
+        layout();
+        let hinted = false;
+        let dragging = false;
+        function nudge() {
+          if (hinted || dragging) return;
+          const el = top();
+          el.style.transform = "translateX(-26px) rotate(-2deg)";
+          setTimeout(() => { if (!dragging) { el.style.transform = ""; layout(); } }, 380);
+        }
+        setTimeout(nudge, 700);
+        const hintTimer = setInterval(nudge, 4200);
+        let startX = 0, dx = 0, moved = false;
+        const top = () => cards[order[0]];
+        document.querySelector(".bento").addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button")) return;
+          dragging = true; moved = false; startX = e.clientX; dx = 0;
+          hinted = true; clearInterval(hintTimer);
+          top().classList.add("dragging");
+          top().setPointerCapture(e.pointerId);
+        });
+        document.querySelector(".bento").addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) moved = true;
+          top().style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+        });
+        function end() {
+          if (!dragging) return;
+          dragging = false;
+          const el = top();
+          el.classList.remove("dragging");
+          if (Math.abs(dx) > 90) {
+            el.style.transform = `translateX(${dx > 0 ? 120 : -120}vw) rotate(${dx > 0 ? 14 : -14}deg)`;
+            setTimeout(() => { order.push(order.shift()); el.style.transform = ""; layout();
+              try { sessionStorage.setItem("deckOrder", JSON.stringify(order)); } catch {} }, 320);
+          } else {
+            el.style.transform = "";
+            layout();
+          }
+          dx = 0;
+        }
+        document.querySelector(".bento").addEventListener("pointerup", end);
+        document.querySelector(".bento").addEventListener("pointercancel", end);
+        document.querySelector(".bento").addEventListener("click", (e) => {
+          if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+        }, true);
+      }
+      document.addEventListener("astro:page-load", initDeck);
+      initDeck();
+    </script>
   </body>
 </html>
