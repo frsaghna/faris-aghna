@@ -847,7 +847,8 @@ import { ClientRouter } from "astro:transitions";
           if (hinted || dragging) return;
           const el = top();
           el.style.transform = "translateX(-26px) rotate(-2deg)";
-          setTimeout(() => { if (!dragging) { el.style.transform = ""; layout(); } }, 380);
+          setTimeout(() => { if (!dragging) { el.style.transform = ""; layout();
+            order.forEach((ci, depth) => { cards[ci].style.opacity = depth > 3 ? "0" : "1"; }); } }, 380);
         }
         setTimeout(nudge, 700);
         const hintTimer = setInterval(nudge, 4200);
