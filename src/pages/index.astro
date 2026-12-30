@@ -203,7 +203,7 @@ import { ClientRouter } from "astro:transitions";
             saved.forEach(function (ci, depth) {
               var el = cards[ci];
               el.style.zIndex = String(20 - depth);
-              el.style.transform = depth === 0 ? "" :
+              el.style.transform = depth === 0 ? "none" :
                 "translateY(" + depth * 10 + "px) scale(" + (1 - depth * 0.035) + ") rotate(" + (depth % 2 ? 1.2 : -1.2) + "deg)";
               el.style.pointerEvents = depth === 0 ? "auto" : "none";
             });
