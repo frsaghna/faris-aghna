@@ -833,11 +833,14 @@ import { ClientRouter } from "astro:transitions";
             el.style.zIndex = String(20 - depth);
             el.style.transform = depth === 0 ? "" :
               `translateY(${depth * 10}px) scale(${1 - depth * 0.035}) rotate(${depth % 2 ? 1.2 : -1.2}deg)`;
-            el.style.opacity = depth > 3 ? "0" : "1";
+            el.style.opacity = depth === 0 ? "1" : "0";
             el.style.pointerEvents = depth === 0 ? "auto" : "none";
           });
         }
         layout();
+        setTimeout(() => {
+          order.forEach((ci, depth) => { cards[ci].style.opacity = depth > 3 ? "0" : "1"; });
+        }, 650);
         let hinted = false;
         let dragging = false;
         function nudge() {
